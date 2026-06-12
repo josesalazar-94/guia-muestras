@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Roles — Muestras en Catálogo Astyl</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.31.0/tabler-icons.min.css">
+<style>
+  :root {
+    --bg: #FAFAF8;
+    --surface: #FFFFFF;
+    --surface-2: #F1EFE8;
+    --text: #2C2C2A;
+    --text-2: #5F5E5A;
+    --text-3: #888780;
+    --border: #E2E0D8;
+    --border-strong: #D0CEC4;
+    --info-bg: #E6F1FB;
+    --info-text: #185FA5;
+    --info-border: #378ADD;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 2rem 1rem 4rem;
+    line-height: 1.6;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+  .header { margin-bottom: 2rem; }
+  .brand { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; color: var(--text-3); text-transform: uppercase; margin: 0 0 8px; }
+  h1 { font-size: 26px; font-weight: 500; margin: 0 0 8px; line-height: 1.25; }
+  .subtitle { font-size: 15px; color: var(--text-2); margin: 0; }
+  .intro { font-size: 14px; color: var(--text-2); margin: 0 0 14px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+  .role-btn {
+    flex: 1; min-width: 140px; padding: 12px 14px; font-size: 14px;
+    border: 1px solid var(--border-strong); background: transparent;
+    border-radius: var(--radius-md); cursor: pointer; transition: all .15s;
+    color: var(--text); font-family: inherit; text-align: center;
+  }
+  .role-btn:hover { background: var(--surface-2); }
+  .role-btn.active { border: 2px solid var(--info-border); background: var(--info-bg); color: var(--info-text); font-weight: 500; }
+  .role-card { display: none; }
+  .role-card.visible { display: block; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1.5rem 1.75rem;
+  }
+  .card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--info-bg);
+    display: flex; align-items: center; justify-content: center; color: var(--info-text);
+    flex-shrink: 0;
+  }
+  .avatar i { font-size: 22px; }
+  .card h2 { font-size: 19px; font-weight: 500; margin: 0; }
+  .role-tag { font-size: 13px; color: var(--text-2); margin: 0 0 20px 52px; }
+  .label { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--text-3); text-transform: uppercase; margin: 0 0 6px; }
+  .body-text { font-size: 15px; line-height: 1.7; margin: 0 0 18px; }
+  .body-text strong { font-weight: 600; }
+  .box { background: var(--surface-2); border-radius: var(--radius-md); padding: 14px 18px; margin: 0 0 18px; }
+  .box-title { font-size: 14px; font-weight: 500; margin: 0 0 10px; }
+  .traffic-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 9px; }
+  .traffic-row:last-child { margin-bottom: 0; }
+  .dot { width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+  .traffic-row span:last-child { font-size: 14px; line-height: 1.55; }
+  .note-row { font-size: 14px; line-height: 1.6; margin: 0; }
+  .note-row i { font-size: 16px; vertical-align: -2px; margin-right: 5px; color: var(--info-text); }
+  .sub-item { font-size: 14px; line-height: 1.6; margin: 0 0 7px; }
+  .sub-item:last-child { margin-bottom: 0; }
+  .flow-section { margin-top: 2.5rem; }
+  .flow-title { font-size: 14px; color: var(--text-2); margin: 0 0 12px; display: flex; align-items: center; gap: 6px; }
+  .flow-title i { font-size: 18px; }
+  .flow { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; }
+  .flow-step { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; }
+  .flow-num {
+    width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600; color: #fff;
+  }
+  .flow-step-body { font-size: 14px; line-height: 1.5; padding-top: 3px; }
+  .flow-step-body strong { font-weight: 600; display: block; margin-bottom: 1px; }
+  .flow-step-body span { color: var(--text-2); font-size: 13px; }
+  .flow-divider { height: 1px; background: var(--border); margin: 0 0 0 42px; }
+  .footer { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-3); text-align: center; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .tabs { display: none; }
+    .role-card { display: block !important; page-break-after: always; }
+    .flow-section { page-break-before: always; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <p class="brand">Astyl · Muestras en Catálogo</p>
+    <h1>Solicitud y Seguimiento de Muestras en Catálogo</h1>
+    <p class="subtitle">Guía rápida por rol · aplica solo a muestras de catálogo (Quick-Ships y Acabados), no a mock-ups personalizados</p>
+  </div>
+
+  <p class="intro">Selecciona tu rol para ver solo tu parte del proceso. El flujo completo está al final.</p>
+  <div class="tabs" id="tabs">
+    <button class="role-btn" data-role="comercial"><i class="ti ti-shopping-cart" style="font-size:17px;vertical-align:-3px;margin-right:6px"></i>Comercial</button>
+    <button class="role-btn" data-role="oficina"><i class="ti ti-package" style="font-size:17px;vertical-align:-3px;margin-right:6px"></i>Oficina / RH</button>
+    <button class="role-btn" data-role="desarrollo"><i class="ti ti-box" style="font-size:17px;vertical-align:-3px;margin-right:6px"></i>Desarrollo</button>
+    <button class="role-btn" data-role="pm"><i class="ti ti-refresh" style="font-size:17px;vertical-align:-3px;margin-right:6px"></i>PM</button>
+  </div>
+
+  <!-- COMERCIAL -->
+  <div class="role-card" id="card-comercial">
+    <div class="card">
+      <div class="card-head">
+        <span class="avatar"><i class="ti ti-shopping-cart"></i></span>
+        <h2>Equipo Comercial</h2>
+      </div>
+      <p class="role-tag">Pide muestras para clientes desde el dashboard</p>
+
+      <p class="label">Qué hago</p>
+      <p class="body-text">Lleno el formulario de solicitud desde el dashboard. <strong>Una solicitud por cada pieza o acabado</strong> (no combino varios en un formulario). Cantidad máxima: 3 piezas. Reviso el catálogo activo antes de pedir y uso el semáforo de inventario para decidir.</p>
+
+      <div class="box">
+        <p class="box-title">Semáforo de inventario — antes de pedir</p>
+        <div class="traffic-row"><span class="dot" style="background:#1D9E75;"></span><span><strong>En inventario</strong> — pide sin problema.</span></div>
+        <div class="traffic-row"><span class="dot" style="background:#EF9F27;"></span><span><strong>En inventario bajo</strong> — valida con Oficina antes de comprometer la muestra con el cliente.</span></div>
+        <div class="traffic-row"><span class="dot" style="background:#E24B4A;"></span><span><strong>Fuera de inventario</strong> — valida tiempos de restock con PM. Decide con el cliente si esperar (como en Amazon) o sugerir otra opción.</span></div>
+      </div>
+
+      <p class="label">Qué pasa después de mí</p>
+      <p class="body-text" style="margin-bottom:0;">Al enviar el formulario, la solicitud le llega <strong>automáticamente a Oficina</strong> para que gestione el envío. No tengo que avisar a nadie.</p>
+    </div>
+  </div>
+
+  <!-- OFICINA -->
+  <div class="role-card" id="card-oficina">
+    <div class="card">
+      <div class="card-head">
+        <span class="avatar"><i class="ti ti-package"></i></span>
+        <h2>Oficina / RH</h2>
+      </div>
+      <p class="role-tag">Gestiona el envío de cada muestra solicitada</p>
+
+      <p class="label">Cuándo entro</p>
+      <p class="body-text">Me llega una <strong>notificación automática</strong> cuando Comercial envía una solicitud. No tengo que estar revisando la hoja a cada rato.</p>
+
+      <p class="label">Qué hago</p>
+      <p class="body-text">Abro la solicitud y gestiono el envío según el tipo: <strong>a oficina Astyl, nacional o internacional</strong>. Al despachar, lleno en la fila: empresa de paquetería, número de tracking, fecha de envío y estatus. La dirección y datos de quien recibe ya vienen en la solicitud.</p>
+
+      <p class="label">Qué pasa después de mí</p>
+      <p class="body-text" style="margin-bottom:0;">Cada salida <strong>descuenta inventario del catálogo automáticamente</strong>. Si una pieza recurrente cae por debajo de su mínimo, el sistema dispara solo el aviso de restock a PM. Yo no tengo que avisar.</p>
+    </div>
+  </div>
+
+  <!-- DESARROLLO -->
+  <div class="role-card" id="card-desarrollo">
+    <div class="card">
+      <div class="card-head">
+        <span class="avatar"><i class="ti ti-box"></i></span>
+        <h2>Desarrollo de Producto</h2>
+      </div>
+      <p class="role-tag">Dueño de los catálogos — mantiene qué existe y qué se puede pedir</p>
+
+      <p class="label">Qué hago</p>
+      <p class="body-text">Mantengo ambos catálogos al día. El sistema descuenta y suma inventario solo; mi trabajo es la estructura: qué piezas existen, cuáles son recurrentes y cuáles no, y los datos técnicos de cada una.</p>
+
+      <div class="box">
+        <p class="box-title">Cuando entra una pieza nueva, yo la agrego al catálogo:</p>
+        <p class="sub-item"><strong>Pieza recurrente</strong> (entra al proceso de restock) → la agrego con Catálogo = Sí.</p>
+        <p class="sub-item"><strong>Sobrante de proyecto</strong> (no recurrente) → la agrego con Catálogo = No. Cuando se agota, se agota.</p>
+      </div>
+
+      <p class="label">Mi otro punto de contacto</p>
+      <p class="body-text" style="margin-bottom:0;">Si a PM le falta información técnica para comprar durante un restock, <strong>lo resuelven conmigo</strong> — yo agrego ese dato (DXF, PDF, nesteo, estándar de empaque) al catálogo para que aparezca en el reporte de PM.</p>
+    </div>
+  </div>
+
+  <!-- PM -->
+  <div class="role-card" id="card-pm">
+    <div class="card">
+      <div class="card-head">
+        <span class="avatar"><i class="ti ti-refresh"></i></span>
+        <h2>Project Management</h2>
+      </div>
+      <p class="role-tag">Responsable del restock cuando algo baja del mínimo</p>
+
+      <p class="label">Cuándo entro</p>
+      <p class="body-text">Me llega un <strong>mensaje automático a Slack</strong> (#muestras-quickship o #ral-acabados) cuando una pieza recurrente cae por debajo de su mínimo. El mensaje trae el link a mi reporte.</p>
+
+      <p class="label">Qué hago</p>
+      <p class="body-text">Abro el reporte (también está en mi dashboard) y ahí veo todo: pieza, cantidad, días desde la alerta y los adjuntos para producir. Armo, compro y pinto el material. Puedo anotar mi avance en Notas PM.</p>
+
+      <div class="box">
+        <p class="note-row"><i class="ti ti-info-circle"></i>Si me falta un dato técnico para comprar, lo veo con <strong>Desarrollo de Producto</strong>.</p>
+      </div>
+
+      <p class="label">Cómo cierro</p>
+      <p class="body-text" style="margin-bottom:0;">Cuando el material está listo, uso el <strong>formulario de Reingreso de Material</strong> con su # de Pedido único. Eso sube el inventario, marca el restock como completado y limpia la alerta solo. Es mi último paso — no tengo que actualizar estatus a mano.</p>
+    </div>
+  </div>
+
+  <!-- FLUJO COMPLETO -->
+  <div class="flow-section">
+    <p class="flow-title"><i class="ti ti-map-2"></i>El proceso completo de un vistazo</p>
+    <div class="flow">
+      <div class="flow-step">
+        <span class="flow-num" style="background:#378ADD;">1</span>
+        <div class="flow-step-body"><strong>Comercial solicita la muestra</strong><span>Formulario desde el dashboard · una por pieza</span></div>
+      </div>
+      <div class="flow-divider"></div>
+      <div class="flow-step">
+        <span class="flow-num" style="background:#1D9E75;">2</span>
+        <div class="flow-step-body"><strong>Oficina gestiona el envío</strong><span>Nacional, internacional o recoger en oficina</span></div>
+      </div>
+      <div class="flow-divider"></div>
+      <div class="flow-step">
+        <span class="flow-num" style="background:#888780;">3</span>
+        <div class="flow-step-body"><strong>El inventario baja en el catálogo</strong><span>La salida se descuenta automáticamente</span></div>
+      </div>
+      <div class="flow-divider"></div>
+      <div class="flow-step">
+        <span class="flow-num" style="background:#EF9F27;">4</span>
+        <div class="flow-step-body"><strong>Alerta automática a PM</strong><span>Solo si es pieza recurrente · Slack + reporte en dashboard</span></div>
+      </div>
+      <div class="flow-divider"></div>
+      <div class="flow-step">
+        <span class="flow-num" style="background:#D85A30;">5</span>
+        <div class="flow-step-body"><strong>PM hace el restock</strong><span>Arma, compra, pinta · consulta a Desarrollo si falta info</span></div>
+      </div>
+      <div class="flow-divider"></div>
+      <div class="flow-step">
+        <span class="flow-num" style="background:#D85A30;">6</span>
+        <div class="flow-step-body"><strong>PM registra el reingreso</strong><span>Formulario con # de Pedido único</span></div>
+      </div>
+      <div class="flow-divider"></div>
+      <div class="flow-step">
+        <span class="flow-num" style="background:#888780;">7</span>
+        <div class="flow-step-body"><strong>Inventario sano · ciclo reiniciado</strong><span>El inventario sube, la alerta se limpia sola</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Astyl · Solicitud y Seguimiento de Muestras en Catálogo · Quick-Ships y Acabados · Junio 2026
+  </div>
+</div>
+
+<script>
+  (function(){
+    var btns = document.querySelectorAll('.role-btn');
+    var cards = document.querySelectorAll('.role-card');
+    function show(role){
+      cards.forEach(function(c){ c.classList.toggle('visible', c.id === 'card-' + role); });
+      btns.forEach(function(b){ b.classList.toggle('active', b.dataset.role === role); });
+    }
+    btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.role); }); });
+    show('comercial');
+  })();
+</script>
+</body>
+</html>
